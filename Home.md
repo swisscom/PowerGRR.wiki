@@ -38,7 +38,7 @@ $approval = New-GRRClientApproval -Credential $cred -ComputerName $client `
 while (!(Get-GRRClientApproval -Credential $cred -ComputerName $client -ApprovalId $approval -OnlyState)) { Sleep 5 }
 
 Invoke-GRRFlow -ComputerName $client -Flow ArtifactCollectorFlow `
-               -ArtifactList WindowsAutorun,WindowsDNSNameServer -Credential $cred
+               -ArtifactList WindowsAutorun,DLLHijackLocations -Credential $cred
 ```
 
 ### Starting a hunt directly after approval gets valid
