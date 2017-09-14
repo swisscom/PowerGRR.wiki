@@ -6,7 +6,7 @@ documented in the external help (`help <command>` or `help <command> -examples`)
 and in the [markdown help](https://github.com/swisscom/PowerGRR/tree/master/docs). 
 An overview of all available commands is found [here](https://github.com/swisscom/PowerGRR/blob/master/docs/PowerGRR.md).
 
-## Commands for using the GRR approval system with flows or hunts
+## Commands for using the GRR approval system
 
 The GRR approval system introduce a 4-eye principal. 
 Before each hunt can be started or before a flow can be invoked
