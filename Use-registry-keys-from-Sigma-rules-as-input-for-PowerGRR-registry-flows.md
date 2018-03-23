@@ -32,7 +32,6 @@ $hunt = new-grrhunt -Credential $cred -Flow RegistryFinder -Key (Get-SigmaRegist
 See also https://gist.github.com/Karneades/967904b3a4aaac87def3710d5eb13490.
 
 ``` powershell
-
 function Get-SigmaRegistryKeys ()
 {
     param(
@@ -53,22 +52,27 @@ function Get-SigmaRegistryKeys ()
 
         $detection = $ret.detection
 
-        foreach ($section in $detection)
+        foreach ($d in $detection)
         {
-            foreach ($d in $section.keys)
+            foreach ($key in $d.keys)
             {
-                if ($d -match "reg")
+                if ($d[$key].eventid -eq 13)
                 {
-                    foreach ($key in $section[$d]["TargetObject"])
-                    {
-                        if ($key.contains("*"))
-                        {
-                            $key2 = $key
-                            $key2 -replace "\*","HKEY_LOCAL_MACHINE\"
+                    $regkeys = $d[$key].TargetObject
 
-                            $key = $key -replace "\*","HKEY_CURRENT_USER\"
+                    foreach ($regkey in $regkeys)
+                    {
+                        [regex]$pattern = "\*"
+
+                        if ($regkey.contains("*"))
+                        {
+                            $regkey2 = $regkey
+                            $pattern.Replace($regkey2,"HKEY_LOCAL_MACHINE\",1)
+
+                            $regkey = $pattern.Replace($regkey,"HKEY_CURRENT_USER\",1)
+
                         }
-                        $key
+                        $regkey
                     }
                 }
             }
