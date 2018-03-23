@@ -28,6 +28,9 @@ $hunt = new-grrhunt -Credential $cred -Flow RegistryFinder -Key (Get-SigmaRegist
 ```
 
 ## PowerShell function for reading registry keys from Sigma rules
+
+See also https://gist.github.com/Karneades/967904b3a4aaac87def3710d5eb13490.
+
 ``` powershell
 
 function Get-SigmaRegistryKeys ()
