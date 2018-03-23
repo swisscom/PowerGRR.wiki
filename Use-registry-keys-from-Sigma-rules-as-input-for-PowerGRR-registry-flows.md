@@ -1,5 +1,3 @@
-# Use registry keys from Sigma rules as input for PowerGRR
-
 See [examples](#examples) or use the [script](#powershell-function-for-reading-registry-keys-from-sigma-rules) directly
 
 ## Requirement
