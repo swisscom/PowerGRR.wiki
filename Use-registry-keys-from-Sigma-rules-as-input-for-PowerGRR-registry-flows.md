@@ -4,11 +4,22 @@ See [examples](#examples) or use the [script](#powershell-function-for-reading-r
 The function requires the **PowerShell module [powershell-yaml](https://github.com/cloudbase/powershell-yaml)** to be installed for the YAML conversion. The powershell-yaml module requires the [YamlDotNet library](https://github.com/aaubry/YamlDotNet). Instead of using the provided binaries from the [powershell-yaml](https://github.com/cloudbase/powershell-yaml) repo, use the binaries from [AppVeyor](https://ci.appveyor.com/project/aaubry/yamldotnet/build/artifacts).
 
 ## Examples
-The current [apt_chafer_mar18](https://github.com/Neo23x0/sigma/blob/master/rules/apt/apt_chafer_mar18.yml) is used as an example.
+For tests [apt_chafer_mar18](https://github.com/Neo23x0/sigma/blob/master/rules/apt/apt_chafer_mar18.yml) and [win_net_ntlm_downgrade.yml](https://github.com/Neo23x0/sigma/blob/master/rules/windows/builtin/win_net_ntlm_downgrade.yml) were used.
 
-### Read all registry keys and transform wildcards into corresponding hives.
+### Read all registry keys and transform hive wildcards into corresponding hives
+
+Additional wildcards will be left as they are, e.g. values in CurrentControlSet or ControlSet001 would be found.
+
 ``` powershell
-PS> Get-SigmaRegistryKeys ..\sigma-oilrig.yaml
+PS> Get-SigmaRegistryKeys ..\win_net_ntlm_downgrade.yml.txt
+HKEY_LOCAL_MACHINE\\SYSTEM\*ControlSet*\Control\Lsa\lmcompatibilitylevel
+HKEY_CURRENT_USER\\SYSTEM\*ControlSet*\Control\Lsa\lmcompatibilitylevel
+HKEY_LOCAL_MACHINE\SYSTEM\*ControlSet*\Control\Lsa\NtlmMinClientSec
+HKEY_CURRENT_USER\SYSTEM\*ControlSet*\Control\Lsa\NtlmMinClientSec
+HKEY_LOCAL_MACHINE\\SYSTEM\*ControlSet*\Control\Lsa\RestrictSendingNTLMTraffic
+HKEY_CURRENT_USER\\SYSTEM\*ControlSet*\Control\Lsa\RestrictSendingNTLMTraffic
+
+PS> Get-SigmaRegistryKeys ..\apt_chafer_mar18.yml.txt
 HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\UMe
 HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\UMe
 HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\UT
