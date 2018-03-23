@@ -37,6 +37,7 @@ $approval = New-GRRClientApproval -Credential $cred -ComputerName $client `
                                   -NotifiedUsers user1 `
                                   -Reason "Client analysis" -OnlyId
 
+# Pre v0.7.0
 while (!(Get-GRRClientApproval -Credential $cred -ComputerName $client -ApprovalId $approval -OnlyState)) { Sleep 5 }
 
 # Since v0.7.0
@@ -60,9 +61,12 @@ $huntid = New-GRRHunt -Credential $cred -flow ListProcesses -RuleType Label `
 $approval = New-GRRHuntApproval -Credential $cred -HuntId $huntid `
                                 -NotifiedUsers user1 -Reason "$Label" -OnlyId
 
+# Pre v0.7.0
 while (!(Get-GRRHuntApproval -Credential $cred -HuntId $huntid -ApprovalId $approval -OnlyState)) { Sleep 5 }
 Start-GRRHunt -Credential $cred -HuntId $huntid
 
 # Since v0.7.0
 Start-GRRHunt -Credential $cred -HuntId $huntid -Wait -ApprovalId $approval [-TimeoutInMinutes <min>]
+
+Start-GRRHunt -Credential $cred -HuntId $huntid -Wait -ApprovalId (New-GRRHuntApproval -Credential $cred -HuntId $huntid -NotifiedUsers user.name -Reason "Approval text" -OnlyId)
 ```
