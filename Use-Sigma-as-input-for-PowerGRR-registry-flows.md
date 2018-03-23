@@ -10,12 +10,12 @@ The current [apt_chafer_mar18](https://github.com/Neo23x0/sigma/blob/master/rule
 ### Read all registry keys and transform wildcards into corresponding hives.
 ``` powershell
 PS> Get-SigmaKeys ..\sigma-oilrig.yaml
-# HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\UMe
-# HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\UMe
-# HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\UT
-# HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\UT
-# HKEY_LOCAL_MACHINE\\Control\SecurityProviders\WDigest\UseLogonCredential
-# HKEY_CURRENT_USER\\Control\SecurityProviders\WDigest\UseLogonCredential
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\UMe
+HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\UMe
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\UT
+HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\UT
+HKEY_LOCAL_MACHINE\\Control\SecurityProviders\WDigest\UseLogonCredential
+HKEY_CURRENT_USER\\Control\SecurityProviders\WDigest\UseLogonCredential
 ```
 
 ### Use PowerGRR to invoke a GRR flow directly from the given Sigma rule registry keys
