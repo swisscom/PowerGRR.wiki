@@ -2,6 +2,7 @@
 
 See [examples](#Examples) or use the [script](#powershell-function-for-reading-registry-keys-from-sigma-rules) directly
 
+## Requirement
 The function requires the PowerShell module [powershell-yaml](https://github.com/cloudbase/powershell-yaml) to be installed for the YAML conversion. The powershell-yaml module requires the [YamlDotNet library](https://github.com/aaubry/YamlDotNet). Instead of using the provided binaries from the [powershell-yaml](https://github.com/cloudbase/powershell-yaml) repo, use the binaries from [AppVeyor](https://ci.appveyor.com/project/aaubry/yamldotnet/build/artifacts).
 
 ## Examples
