@@ -75,7 +75,7 @@ function Get-SigmaRegistryKeys ()
                     {
                         [regex]$pattern = "\*"
 
-                        if ($regkey.contains("*"))
+                        if ($regkey.startswith("*"))
                         {
                             $regkey2 = $regkey
                             $pattern.Replace($regkey2,"HKEY_LOCAL_MACHINE\",1)
