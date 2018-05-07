@@ -1,11 +1,17 @@
 This page should provide an easy example how a GRR live response collection script could look like. The script would collect different predefined artifacts and would start some standard flows against the target client. Instead of starting multiple flows manually, the script runs them with one command.
 
+## Preparation
 ``` powershell
 PS> ipmo PowerGRR # See https://github.com/swisscom/PowerGRR#import
 PS> $GRRcredential = Microsoft.PowerShell.Security\get-credential
+```
+
+## Usage
+``` powershell
 PS> Invoke-GRRWindowsLiveResponse $target
 ```
 
+## Script
 ``` powershell
 function Invoke-GRRWindowsLiveResponse()
 {
